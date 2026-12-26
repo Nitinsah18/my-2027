@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4e9ec">
+  <meta name="description" content="Your personal 2027 vision binder.">
+  <title>My 2027 | Vision Binder</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#f8f2f2;--paper:#fffdfc;--ink:#453a42;--muted:#8b7d86;--rose:#a98599;--rose2:#eadce3;--line:#eee3e7;--sage:#81978a;--shadow:0 10px 30px rgba(91,64,79,.08)}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#f4e9ec 0,#faf6f4 280px,var(--bg) 100%);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    button,input,textarea,select{font:inherit} button{cursor:pointer}
+    .app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+    header{padding:24px 4px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    h1{font-family:Georgia,serif;font-size:34px;line-height:1.05;font-weight:500;margin:5px 0}
+    h2{font:500 23px Georgia,serif;margin:0 0 12px} h3{font-size:15px;margin:0 0 6px}
+    p{margin:4px 0;color:var(--muted)} .date{font-size:12px;color:var(--muted)}
+    .install{border:1px solid #d9c4ce;background:#fff9fb;color:#755b6b;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700}
+    .hero{background:linear-gradient(135deg,#e9d9e1,#f6e9e7 60%,#e8e5dc);border-radius:26px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero:after{content:"✿";position:absolute;right:18px;top:8px;font:90px Georgia;color:#fff8;transform:rotate(18deg)}
+    .hero h2{font-size:31px;margin:8px 0 4px;max-width:75%}.hero p{color:#715f6b;max-width:80%}
+    .quote{font:italic 16px Georgia;color:#755f6e;margin-top:20px}
+    nav{display:flex;gap:7px;overflow:auto;padding:16px 0;position:sticky;top:0;background:#f8f2f2eF;backdrop-filter:blur(12px);z-index:5}
+    nav button{white-space:nowrap;border:1px solid var(--line);background:#fff9;border-radius:999px;padding:9px 14px;color:var(--muted);font-size:13px}
+    nav button.active{background:var(--ink);color:white;border-color:var(--ink)}
+    .panel{display:none}.panel.active{display:block}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+    .stat{font:26px Georgia,serif;margin:5px 0 0}.small{font-size:12px;color:var(--muted)}
+    .bar{height:8px;border-radius:20px;background:#f0e8eb;overflow:hidden;margin:10px 0 4px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#b997a9,#81978a);border-radius:20px;width:0}
+    .task{display:flex;gap:11px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}
+    .task input{accent-color:var(--sage);width:19px;height:19px;margin-top:2px}.task label{flex:1}.task strong{display:block}.task small{display:block;color:var(--muted);margin-top:2px}
+    .field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}
+    input[type=text],input[type=number],textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}
+    textarea{min-height:115px;resize:vertical}
+    .btn{border:0;background:var(--rose);color:white;padding:11px 15px;border-radius:12px;font-weight:700}.btn.secondary{background:#f0e5ea;color:#71596a}.btn.ghost{background:white;color:var(--ink);border:1px solid var(--line)}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.goal-icon{font-size:20px}
+    .goal-card{padding:14px}.goal-card .stat{font-size:22px}
+    .notice{background:#f0e9df;color:#6f604f;border-radius:14px;padding:12px;font-size:12px;margin:12px 0}
+    .entry{border-top:1px solid var(--line);padding:12px 0}.entry:first-child{border-top:0}
+    .empty{padding:22px;text-align:center;color:var(--muted)}
+    footer{text-align:center;padding:22px 0 8px;color:var(--muted);font:italic 14px Georgia}
+    @media(min-width:600px){.app{padding-left:24px;padding-right:24px}.hero{padding:32px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div><div class="eyebrow">My year • My goals • My growth</div><h1>My 2027</h1><div class="date" id="todayLabel"></div></div>
+    <button class="install" id="installBtn" hidden>＋ Install app</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">A year of becoming</div>
+    <h2>Becoming the best version of me.</h2>
+    <p>Dream it. Plan it. Show up for it.</p>
+    <div class="quote">“Small steps, repeated with intention, become a different life.”</div>
+  </section>
+
+  <nav aria-label="Main navigation">
+    <button class="active" data-tab="home">Today</button>
+    <button data-tab="goals">My goals</button>
+    <button data-tab="savings">Savings</button>
+    <button data-tab="journal">Journal</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+
+  <main>
+    <section class="panel active" id="home">
+      <div class="row"><h2>Today's three priorities</h2><span class="small" id="taskCount">0 / 3 done</span></div>
+      <div class="card">
+        <div class="bar"><span id="taskBar"></span></div>
+        <div id="tasks"></div>
+        <div class="notice">Keep it realistic. Your three priorities are designed to move your goals forward without overwhelming your day.</div>
+        <button class="btn secondary" id="resetTasks">Reset today's checks</button>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="small">Savings progress</div><div class="stat" id="homeSavings">₹1,000</div><div class="small">of ₹50,000</div><div class="bar"><span id="homeSavingsBar"></span></div></div>
+        <div class="card"><div class="small">Creator journey</div><div class="stat" id="homeFollowers">13</div><div class="small">Instagram followers</div><div class="bar"><span id="homeFollowersBar"></span></div></div>
+      </div>
+      <div class="card"><h3>A note to future me</h3><p>Be patient with the process. Keep your promises to yourself.</p></div>
+    </section>
+
+    <section class="panel" id="goals">
+      <h2>My five pillars</h2>
+      <div class="grid">
+        <div class="card goal-card"><div class="goal-icon">🎥</div><h3>Nitin Speaks</h3><div class="stat">100K</div><div class="small">Instagram + YouTube each</div><div class="field"><label>Instagram followers</label><input id="ig" type="number" min="0" inputmode="numeric"></div><div class="field"><label>YouTube subscribers</label><input id="yt" type="number" min="0" inputmode="numeric" placeholder="Add current count"></div><div class="small" id="creatorProgress"></div></div>
+        <div class="card goal-card"><div class="goal-icon">💰</div><h3>Financial growth</h3><div class="stat">₹50,000</div><div class="small">Savings target</div><button class="btn secondary" data-go="savings">Open savings tracker</button></div>
+        <div class="card goal-card"><div class="goal-icon">🚀</div><h3>My startup</h3><div class="small">Launch a working MVP</div><div class="field"><label>Milestone</label><select id="startupStage"><option>Idea</option><option>Research</option><option>Planning</option><option>Building</option><option>Testing</option><option>Launched MVP</option></select></div></div>
+        <div class="card goal-card"><div class="goal-icon">📚</div><h3>Academics</h3><div class="stat">8.5+</div><div class="small">CGPA target</div><div class="field"><label>Current CGPA (when available)</label><input id="cgpa" type="number" min="0" max="10" step=".01" placeholder="Not entered yet"></div></div>
+        <div class="card goal-card"><div class="goal-icon">🌿</div><h3>Fitness</h3><div class="small">Improve overall fitness</div><div class="field"><label>Workouts this week</label><input id="workouts" type="number" min="0" max="7" inputmode="numeric"></div><div class="small">Start gently and build consistency.</div></div>
+      </div>
+      <button class="btn" id="saveGoals">Save goal updates</button>
+    </section>
+
+    <section class="panel" id="savings">
+      <h2>My savings journey</h2>
+      <div class="card">
+        <div class="small">Current savings</div><div class="stat" id="savingBig">₹1,000</div>
+        <div class="bar"><span id="savingBar"></span></div>
+        <div class="row small"><span id="savingPercent">2% complete</span><span>Target ₹50,000</span></div>
+        <div class="field"><label>Update your total savings (₹)</label><input id="savingInput" type="number" min="0" max="50000" inputmode="numeric"></div>
+        <button class="btn" id="saveSavings">Update savings</button>
+        <p class="small" style="margin-top:10px">Your starting amount is ₹1,000. The app only records the number you enter. It does not connect to your bank.</p>
+      </div>
+      <div class="card"><h3>A gentle monthly guide</h3><div class="stat">₹4,083</div><p>Approximate monthly saving needed to reach ₹50,000 by the end of 2027, starting from ₹1,000 over 12 months. Adjust this to what is genuinely affordable.</p></div>
+    </section>
+
+    <section class="panel" id="journal">
+      <h2>My journal</h2>
+      <div class="card">
+        <div class="field"><label>Entry date</label><input type="text" id="journalDate"></div>
+        <div class="field"><label>What did I accomplish today?</label><textarea id="journalWin" placeholder="Even a small win counts..."></textarea></div>
+        <div class="field"><label>What did I learn?</label><textarea id="journalLearn" placeholder="A lesson, a thought, or something to improve..."></textarea></div>
+        <div class="field"><label>What am I grateful for?</label><textarea id="journalGrateful" placeholder="Write down one thing..."></textarea></div>
+        <button class="btn" id="saveJournal">Save journal entry</button>
+      </div>
+      <div class="card"><h3>Past entries</h3><div id="journalEntries" class="empty">Your saved entries will appear here.</div></div>
+    </section>
+
+    <section class="panel" id="settings">
+      <h2>Your binder settings</h2>
+      <div class="card">
+        <h3>Personal details</h3>
+        <div class="field"><label>Name shown in your binder</label><input id="userName" type="text" value="Nitin"></div>
+        <div class="field"><label>Bedtime goal</label><input id="bedtime" type="text" value="11:00 PM"></div>
+        <div class="field"><label>College routine</label><input id="routine" type="text" value="Bus 7:30 AM • College 9:00 AM–3:30 PM • Home around 5:30 PM"></div>
+        <button class="btn" id="saveSettings">Save settings</button>
+      </div>
+      <div class="card">
+        <h3>Backup and privacy</h3>
+        <p>Your data is stored in this browser on this phone. Clearing browser data or uninstalling/resetting the browser may erase it.</p>
+        <p>Export a backup regularly so you can restore your progress later.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn secondary" id="exportData">Export backup</button><label class="btn ghost" for="importFile">Import backup</label><input id="importFile" type="file" accept="application/json" hidden></div>
+      </div>
+      <div class="card"><h3>Reset all app data</h3><p>This permanently clears saved goals, tasks, savings and journal entries on this device.</p><button class="btn ghost" id="clearData">Reset app data</button></div>
+    </section>
+  </main>
+  <footer>Make room for the life you're building. ✿</footer>
+</div>
+<script>
+const KEY='my2027Binder.v1';
+const defaultState={
+  savings:1000,ig:13,yt:'',cgpa:'',workouts:0,startupStage:'Idea',
+  userName:'Nitin',bedtime:'11:00 PM',routine:'Bus 7:30 AM • College 9:00 AM–3:30 PM • Home around 5:30 PM',
+  tasks:{},journals:[]
+};
+let state={...defaultState,...load()};
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+$('todayLabel').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('journalDate').value=today();
+function taskKey(){return today()}
+function taskList(){return [
+ ['Study with focus','45 minutes of revision or assignment work.','📚'],
+ ['Build my future','30 minutes on content creation or startup work.','✨'],
+ ['Move my body','15 minutes of walking or beginner exercise.','🌿']
+]}
+function renderTasks(){
+ const done=state.tasks[taskKey()]||[false,false,false];
+ $('tasks').innerHTML=taskList().map((t,i)=>`<div class="task"><input type="checkbox" id="task${i}" ${done[i]?'checked':''}><label for="task${i}"><strong>${t[2]} ${t[0]}</strong><small>${t[1]}</small></label></div>`).join('');
+ taskList().forEach((_,i)=>$('task'+i).addEventListener('change',e=>{const d=state.tasks[taskKey()]||[false,false,false];d[i]=e.target.checked;state.tasks[taskKey()]=d;persist();updateHome()}));
+ updateHome();
+}
+function updateHome(){
+ const d=state.tasks[taskKey()]||[false,false,false],n=d.filter(Boolean).length;
+ $('taskCount').textContent=`${n} / 3 done`; $('taskBar').style.width=(n/3*100)+'%';
+ $('homeSavings').textContent=money(state.savings);$('homeSavingsBar').style.width=Math.min(100,state.savings/50000*100)+'%';
+ $('homeFollowers').textContent=Number(state.ig||0).toLocaleString('en-IN');$('homeFollowersBar').style.width=Math.min(100,state.ig/100000*100)+'%';
+}
+function updateSavings(){
+ $('savingBig').textContent=money(state.savings);$('savingInput').value=state.savings;
+ $('savingBar').style.width=Math.min(100,state.savings/50000*100)+'%';
+ $('savingPercent').textContent=(state.savings/50000*100).toFixed(1)+'% complete';
+}
+function fillFields(){
+ ['ig','yt','cgpa','workouts','startupStage','userName','bedtime','routine'].forEach(k=>$(k).value=state[k]??'');
+ $('creatorProgress').textContent=`Instagram: ${Number(state.ig||0).toLocaleString('en-IN')} / 100,000 • YouTube: ${state.yt?Number(state.yt).toLocaleString('en-IN'):'Not entered'} / 100,000`;
+ updateSavings();updateHome();renderJournal();
+}
+function updateGoalFields(){
+ ['ig','yt','cgpa','workouts','startupStage'].forEach(k=>{const v=$(k).value;state[k]=['ig','workouts'].includes(k)?Math.max(0,Number(v||0)):v});
+ persist();fillFields();
+}
+function renderJournal(){
+ const box=$('journalEntries');
+ if(!state.journals.length){box.className='empty';box.textContent='Your saved entries will appear here.';return}
+ box.className='';
+ box.innerHTML=[...state.journals].reverse().map((j,idx)=>`<div class="entry"><div class="row"><strong>${escapeHtml(j.date)}</strong><button class="btn ghost" data-del="${state.journals.length-1-idx}">Delete</button></div><p><b>Win:</b> ${escapeHtml(j.win||'—')}</p><p><b>Learned:</b> ${escapeHtml(j.learn||'—')}</p><p><b>Grateful:</b> ${escapeHtml(j.grateful||'—')}</p></div>`).join('');
+ box.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{state.journals.splice(Number(b.dataset.del),1);persist();renderJournal()}));
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.querySelector(`nav [data-tab="${b.dataset.go}"]`).click()));
+$('resetTasks').addEventListener('click',()=>{state.tasks[taskKey()]=[false,false,false];persist();renderTasks()});
+$('saveGoals').addEventListener('click',updateGoalFields);
+$('saveSavings').addEventListener('click',()=>{state.savings=Math.max(0,Math.min(50000,Number($('savingInput').value||0)));persist();updateSavings();updateHome()});
+$('saveJournal').addEventListener('click',()=>{const j={date:$('journalDate').value||today(),win:$('journalWin').value,learn:$('journalLearn').value,grateful:$('journalGrateful').value};if(!j.win&&!j.learn&&!j.grateful){alert('Write something before saving your entry.');return}state.journals.push(j);persist();$('journalWin').value=$('journalLearn').value=$('journalGrateful').value='';renderJournal();alert('Journal entry saved on this phone.')});
+$('saveSettings').addEventListener('click',()=>{['userName','bedtime','routine'].forEach(k=>state[k]=$(k).value);persist();alert('Settings saved.')});
+$('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-2027-backup.json';a.click();URL.revokeObjectURL(a.href)});
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());state={...defaultState,...v};persist();fillFields();renderTasks();alert('Backup restored.')}catch{alert('That backup file could not be read.')}e.target.value=''});
+$('clearData').addEventListener('click',()=>{if(confirm('Delete all My 2027 data from this browser? Export a backup first if needed.')){localStorage.removeItem(KEY);state={...defaultState};persist();fillFields();renderTasks()}});
+fillFields();renderTasks();
+
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false});
+$('installBtn').addEventListener('click',async()=>{if(!deferredPrompt){alert('On Android Chrome, open the browser menu and choose Install app or Add to Home screen.');return}deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
